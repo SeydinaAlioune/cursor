@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.a4-page-container {
+  width: 210mm;
+  min-height: 297mm;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.a4-page {
+  width: 100%;
+  min-height: 297mm;
+  box-sizing: border-box;
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 0;
+    padding: 0;
+  }
+
+  .a4-page-container {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    box-shadow: none;
+  }
+
+  .a4-page {
+    box-shadow: none;
+    margin: 0;
+    border: none;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .no-print {
+    display: none;
+  }
+}
